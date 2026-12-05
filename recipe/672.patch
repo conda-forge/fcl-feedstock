@@ -1,0 +1,31 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index db07db33..6129052e 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -304,7 +304,7 @@ else()
+   set(FIND_DEPENDENCY_EIGEN3)
+ endif()
+ 
+-if(TARGET octomap)
++if(TARGET octomap::octomap OR TARGET octomap)
+   set(FIND_DEPENDENCY_OCTOMAP "find_dependency(octomap)")
+ else()
+   set(FIND_DEPENDENCY_OCTOMAP)
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 5a0734ef..2fda9825 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -103,8 +103,11 @@ endif()
+ 
+ if(FCL_HAVE_OCTOMAP)
+   # Use the IMPORTED target from newer versions of octomap-config.cmake if
+-  # available, otherwise fall back to OCTOMAP_INCLUDE_DIRS and OCTOMAP_LIBRARIES
+-  if(TARGET octomap)
++  # available, otherwise fall back to OCTOMAP_INCLUDE_DIRS and OCTOMAP_LIBRARIES.
++  # OctoMap 2.0 exports the namespaced octomap::octomap target instead.
++  if(TARGET octomap::octomap)
++    target_link_libraries(${PROJECT_NAME} PUBLIC octomap::octomap)
++  elseif(TARGET octomap)
+     target_link_libraries(${PROJECT_NAME} PUBLIC octomap)
+   elseif(OCTOMAP_INCLUDE_DIRS AND OCTOMAP_LIBRARIES)
+     target_include_directories(${PROJECT_NAME} SYSTEM PUBLIC "${OCTOMAP_INCLUDE_DIRS}")
