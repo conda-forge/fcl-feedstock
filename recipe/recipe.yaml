@@ -23,7 +23,7 @@ source:
       then: enable-shared-libs.patch
 
 build:
-  number: 9
+  number: 10
   script: build
 
 requirements:
