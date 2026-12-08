@@ -19,11 +19,17 @@ source:
     - 645.patch
     # Backport the cross-platform capsule test tolerance from upstream PR 659.
     - 659-capsule-test-tolerance.patch
+    # Link OctoMap 2.0's octomap::octomap target; remove once an fcl release
+    # includes https://github.com/flexible-collision-library/fcl/pull/672
+    - 672.patch
+    # Check the doSimplex2 test fixture's orthogonality with a tolerance: with FMA
+    # (aarch64, ppc64le, arm64) the dot product is 7.6e-18 rather than exactly 0.
+    - dosimplex2-test-tolerance.patch
     - if: win
       then: enable-shared-libs.patch
 
 build:
-  number: 9
+  number: 10
   script: build
 
 requirements:
